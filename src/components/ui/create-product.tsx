@@ -67,6 +67,7 @@ const CreateProduct = ({
             setSuccess("Product created successfully");
             form.reset()                 
             setOpen(false)  
+            setSuccess(undefined)
         } catch (err: any) {
             console.log(err);
             setError("Invalid Data")
@@ -76,7 +77,7 @@ const CreateProduct = ({
     }
 
     return (
-        <Dialog>
+        <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>{trigger}</DialogTrigger>
             <DialogContent className="max-w-md">
                 <DialogHeader>

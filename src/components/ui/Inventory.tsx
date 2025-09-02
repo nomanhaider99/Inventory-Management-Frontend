@@ -1,9 +1,9 @@
-"use client"
 import { useAuthStore } from "@/services/auth"
 import { Button } from "./button"
 import { useProductStore } from "@/services/product"
 import { useEffect } from "react"
 import CreateProduct from "./create-product"
+import EditProduct from "./edit-product"
 
 const Inventory = () => {
   const { user } = useAuthStore();
@@ -24,8 +24,6 @@ const Inventory = () => {
           </Button>}
         />
       </div>
-
-      {/* Table */}
       <div className="overflow-x-auto border rounded-lg shadow-sm">
         <table className="min-w-full border-collapse">
           <thead>
@@ -50,7 +48,16 @@ const Inventory = () => {
                 <td className="p-3 border-b">{product.stock}</td>
                 <td className="p-3 border-b">{product.total_sold}</td>
                 <td className="p-3 border-b text-right space-x-2">
-                  <Button variant="outline" size="sm">Edit</Button>
+                  <EditProduct
+                    trigger={<Button variant="outline" className="cursor-pointer" size="sm">Edit</Button>}
+                    description={product.description!}
+                    name={product.name}
+                    price={product.price}
+                    stock={product.stock}
+                    total_sold={product.total_sold}
+                    productId={product.id}
+                    key={product.id}
+                   />
                   <Button onClick={() => deleteMyProducts(user?.id!, product.id)} variant="destructive" size="sm" className="cursor-pointer">Delete</Button>
                 </td>
               </tr>
